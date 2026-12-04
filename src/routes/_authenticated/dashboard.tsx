@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
-import { CalendarHeart, CalendarClock, Scissors, Sparkles } from "lucide-react";
+import { CalendarHeart, CalendarClock, Scissors, Sparkles, Shirt, Dumbbell } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [
@@ -27,6 +27,8 @@ const TILES: Tile[] = [
   { to: "/agenda", icon: CalendarClock, labelKey: "nav.agenda", descKey: "agenda.subtitle", token: "phase-follicular" },
   { to: "/hair", icon: Scissors, labelKey: "nav.hair", descKey: "hair.subtitle", token: "phase-luteal" },
   { to: "/skincare", icon: Sparkles, labelKey: "nav.skincare", descKey: "skincare.subtitle", token: "phase-ovulatory" },
+  { to: "/wardrobe", icon: Shirt, labelKey: "nav.wardrobe", descKey: "wardrobe.subtitle", token: "phase-menstrual" },
+  { to: "/workout", icon: Dumbbell, labelKey: "nav.workout", descKey: "workout.subtitle", token: "phase-follicular" },
 ];
 
 function Home() {

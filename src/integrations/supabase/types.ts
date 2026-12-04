@@ -26,6 +26,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -61,6 +62,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event: string
@@ -92,6 +94,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cycle_length?: number
@@ -122,6 +125,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_date: string
@@ -157,6 +161,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_date: string
@@ -179,6 +184,37 @@ export type Database = {
         }
         Relationships: []
       }
+      outfits: {
+        Row: {
+          created_at: string
+          doll: NonNullable<Json>
+          id: string
+          item_ids: string[]
+          mode: string
+          name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          doll?: NonNullable<Json>
+          id?: string
+          item_ids?: string[]
+          mode?: string
+          name?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          doll?: NonNullable<Json>
+          id?: string
+          item_ids?: string[]
+          mode?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       period_logs: {
         Row: {
           created_at: string
@@ -188,6 +224,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_date?: string | null
@@ -214,6 +251,7 @@ export type Database = {
           locale: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -241,6 +279,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           am_done?: boolean
           created_at?: string
@@ -275,6 +314,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -306,18 +346,21 @@ export type Database = {
           created_at: string
           description: string | null
           due_date: string | null
+          due_time: string | null
           id: string
           priority: string
           title: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           completed_at?: string | null
           created_at?: string
           description?: string | null
           due_date?: string | null
+          due_time?: string | null
           id?: string
           priority?: string
           title: string
@@ -330,10 +373,64 @@ export type Database = {
           created_at?: string
           description?: string | null
           due_date?: string | null
+          due_time?: string | null
           id?: string
           priority?: string
           title?: string
           updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wardrobe_items: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          image_path: string
+          name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          image_path: string
+          name?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          image_path?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      workout_plans: {
+        Row: {
+          created_at: string
+          goals: string[]
+          id: string
+          plan: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          goals?: string[]
+          id?: string
+          plan: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          goals?: string[]
+          id?: string
+          plan?: NonNullable<Json>
           user_id?: string
         }
         Relationships: []

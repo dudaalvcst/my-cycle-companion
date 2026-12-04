@@ -1,6 +1,1 @@
-- [x] Restore the original logo background while keeping the wordmark transparent.
-- [x] Combine agenda and task management in one tool, preserving existing records.
-- [x] Support selected or written hair processes and verify persistence.
-- [x] Agenda as a clickable calendar; day dialog shows events and checkable tasks.
-- [x] Transparent PNG logo keeping all elements; favicon updated.
-- [ ] Verify the updated preview and explain how to update the published site.
+- [x] Task time, digital wardrobe (photos, collage/doll looks), AI home workouts.

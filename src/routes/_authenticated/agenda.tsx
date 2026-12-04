@@ -40,12 +40,13 @@ function AgendaPage() {
   const [evTime, setEvTime] = useState("09:00");
   const [evLoc, setEvLoc] = useState("");
   const [taskTitle, setTaskTitle] = useState("");
+  const [taskTime, setTaskTime] = useState("");
 
   async function load() {
     if (!user) return;
     const [e, tk] = await Promise.all([
       supabase.from("agenda_events").select("*").eq("user_id", user.id).order("start_at"),
-      supabase.from("tasks").select("*").eq("user_id", user.id).order("created_at"),
+      supabase.from("tasks").select("*").eq("user_id", user.id).order("due_time", { nullsFirst: false }).order("created_at"),
     ]);
     setEvents((e.data ?? []) as AgendaEvent[]);
     setTasks((tk.data ?? []) as AgendaTask[]);
@@ -85,9 +86,9 @@ function AgendaPage() {
   async function addTask(e: React.FormEvent) {
     e.preventDefault();
     if (!user || !day || !taskTitle) return;
-    const { error } = await supabase.from("tasks").insert({ user_id: user.id, title: taskTitle, due_date: day });
+    const { error } = await supabase.from("tasks").insert({ user_id: user.id, title: taskTitle, due_date: day, due_time: taskTime || null });
     if (error) return toast.error(error.message);
-    setTaskTitle(""); load();
+    setTaskTitle(""); setTaskTime(""); load();
   }
   async function toggle(x: AgendaTask) {
     const { error } = await supabase.from("tasks").update({ completed: !x.completed, completed_at: !x.completed ? new Date().toISOString() : null }).eq("id", x.id);
@@ -182,6 +183,7 @@ function AgendaPage() {
                 {sel.tk.map((x) => <TaskRow key={x.id} task={x} onToggle={toggle} onDelete={(id) => del("tasks", id)} />)}
                 <form onSubmit={addTask} className="flex gap-2">
                   <Input placeholder={t("tasks.new")} value={taskTitle} onChange={(e) => setTaskTitle(e.target.value)} />
+                  <Input className="w-28" type="time" aria-label="Horário da tarefa" value={taskTime} onChange={(e) => setTaskTime(e.target.value)} />
                   <Button type="submit" size="sm" className="rounded-full gradient-primary">+</Button>
                 </form>
               </div>
@@ -198,6 +200,7 @@ function TaskRow({ task, onToggle, onDelete }: { task: AgendaTask; onToggle: (t:
     <div className="surface-card p-3 flex items-center gap-3">
       <Checkbox aria-label={task.title} checked={task.completed} onCheckedChange={() => onToggle(task)} />
       <span className={`flex-1 min-w-0 break-words ${task.completed ? "line-through text-muted-foreground" : ""}`}>{task.title}</span>
+      {task.due_time && <span className="text-xs text-muted-foreground shrink-0">{task.due_time.slice(0, 5)}</span>}
       <Button variant="ghost" size="icon" aria-label="delete" onClick={() => onDelete(task.id)} className="text-muted-foreground"><Trash2 className="h-4 w-4" /></Button>
     </div>
   );
