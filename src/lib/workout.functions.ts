@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { MOVE_IDS } from "./exercise-moves";
 
 const Input = z.object({
   goals: z.array(z.string().min(1).max(60)).min(1).max(8),
@@ -22,13 +23,13 @@ const schema = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["name", "amount", "tip"],
-        properties: { name: { type: "string" }, amount: { type: "string" }, tip: { type: "string" } },
+        required: ["name", "amount", "tip", "move"],
+        properties: { name: { type: "string" }, amount: { type: "string" }, tip: { type: "string" }, move: { type: "string", enum: MOVE_IDS } },
       },
     },
     cooldown: { type: "array", items: { type: "string" } },
   },
-} as const;
+};
 
 export const generateWorkout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -38,7 +39,7 @@ export const generateWorkout = createServerFn({ method: "POST" })
     const stream = await streamResponse({
       model: "openai/gpt-6-astra",
       instructions:
-        "Você é uma personal trainer e instrutora de yoga. Crie treinos seguros para fazer em casa, sem equipamentos, em português do Brasil. Responda só no formato pedido.",
+        "Você é uma personal trainer e instrutora de yoga. Crie treinos seguros para fazer em casa, sem equipamentos, em português do Brasil. Para cada exercício, escolha em move a animação mais parecida com o movimento. Responda só no formato pedido.",
       input: `Objetivos: ${data.goals.join(", ")}. Nível: ${data.level}. Duração: ${data.minutes} minutos. Estilo: ${data.style}.`,
       text: { format: { type: "json_schema", name: "workout", schema, strict: true } },
     });
@@ -48,7 +49,7 @@ export const generateWorkout = createServerFn({ method: "POST" })
     }
     const plan = JSON.parse(text) as {
       title: string; summary: string; warmup: string[];
-      exercises: { name: string; amount: string; tip: string }[]; cooldown: string[];
+      exercises: { name: string; amount: string; tip: string; move: string }[]; cooldown: string[];
     };
     const { data: row, error } = await context.supabase
       .from("workout_plans")

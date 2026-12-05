@@ -6,6 +6,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { generateWorkout } from "@/lib/workout.functions";
 import { Button } from "@/components/ui/button";
+import { ExerciseFigure } from "@/components/exercise-figure";
+import { moveFor } from "@/lib/exercise-moves";
 import { Trash2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
@@ -19,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/workout")({
   component: WorkoutPage,
 });
 
-type Plan = { title: string; summary: string; warmup: string[]; exercises: { name: string; amount: string; tip: string }[]; cooldown: string[] };
+type Plan = { title: string; summary: string; warmup: string[]; exercises: { name: string; amount: string; tip: string; move?: string }[]; cooldown: string[] };
 type Row = { id: string; goals: string[]; plan: Plan; created_at: string };
 
 const GOALS = ["Emagrecer", "Ganhar força", "Flexibilidade", "Tonificar glúteos", "Abdômen", "Postura", "Reduzir estresse", "Aliviar cólicas", "Melhorar o sono", "Mais energia"];
@@ -99,9 +101,12 @@ function WorkoutPage() {
           <div><p className="text-sm font-medium">Aquecimento</p><ul className="list-disc pl-5 text-sm text-muted-foreground">{r.plan.warmup.map((w, i) => <li key={i}>{w}</li>)}</ul></div>
           <div className="space-y-2"><p className="text-sm font-medium">Treino</p>
             {r.plan.exercises.map((e, i) => (
-              <div key={i} className="rounded-lg border border-border p-3">
-                <div className="flex justify-between gap-2"><span className="font-medium">{e.name}</span><span className="text-sm text-primary shrink-0">{e.amount}</span></div>
-                <p className="text-xs text-muted-foreground mt-1">{e.tip}</p>
+              <div key={i} className="grid grid-cols-[5rem_minmax(0,1fr)] gap-3 items-center rounded-lg border border-border p-3">
+                <ExerciseFigure move={moveFor(e.name, e.move)} className="h-20 w-20 rounded-md bg-accent/40" />
+                <div className="min-w-0">
+                  <div className="flex justify-between gap-2"><span className="font-medium min-w-0">{e.name}</span><span className="text-sm text-primary shrink-0">{e.amount}</span></div>
+                  <p className="text-xs text-muted-foreground mt-1">{e.tip}</p>
+                </div>
               </div>
             ))}</div>
           <div><p className="text-sm font-medium">Relaxamento</p><ul className="list-disc pl-5 text-sm text-muted-foreground">{r.plan.cooldown.map((w, i) => <li key={i}>{w}</li>)}</ul></div>
