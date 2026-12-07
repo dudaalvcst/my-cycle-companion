@@ -47,11 +47,11 @@ function Home() {
               key={tile.to}
               to={tile.to}
               className="surface-card group relative overflow-hidden p-6 text-left transition hover:shadow-soft hover:-translate-y-0.5"
-              style={{ background: `linear-gradient(135deg, color-mix(in oklch, var(--color-${tile.token}) 22%, var(--card)) 0%, var(--card) 75%)` }}
+              style={{ background: `linear-gradient(135deg, color-mix(in oklab, var(--color-${tile.token}) 22%, var(--card)) 0%, var(--card) 75%)` }}
             >
               <div
                 className="inline-flex h-11 w-11 items-center justify-center rounded-full"
-                style={{ background: `color-mix(in oklch, var(--color-${tile.token}) 30%, var(--card))` }}
+                style={{ background: `color-mix(in oklab, var(--color-${tile.token}) 30%, var(--card))` }}
               >
                 <Icon className="h-5 w-5" style={{ color: `var(--color-${tile.token})` }} />
               </div>

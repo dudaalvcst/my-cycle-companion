@@ -161,7 +161,7 @@ function CycleAndDiary() {
     <div className="space-y-8">
       <section
         className="surface-card overflow-hidden relative"
-        style={{ background: `linear-gradient(135deg, color-mix(in oklch, var(--color-${meta.tokenClass}) 18%, var(--card)) 0%, var(--card) 70%)` }}
+        style={{ background: `linear-gradient(135deg, color-mix(in oklab, var(--color-${meta.tokenClass}) 18%, var(--card)) 0%, var(--card) 70%)` }}
       >
         <div className="p-7">
           <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">

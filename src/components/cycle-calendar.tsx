@@ -217,25 +217,25 @@ export function CycleCalendar({
           const menstrualPredicted = isMenstrual && showAsPrediction;
           const baseBg = isOvu
             ? ovuPredicted
-              ? `color-mix(in oklch, ${ovuColor} 18%, transparent)`
-              : `radial-gradient(circle at center, color-mix(in oklch, ${ovuColor} 45%, transparent) 0%, color-mix(in oklch, ${ovuColor} 18%, transparent) 65%, transparent 100%)`
+              ? `color-mix(in oklab, ${ovuColor} 18%, transparent)`
+              : `radial-gradient(circle at center, color-mix(in oklab, ${ovuColor} 45%, transparent) 0%, color-mix(in oklab, ${ovuColor} 18%, transparent) 65%, transparent 100%)`
             : isMenstrual
             ? menstrualPredicted
-              ? `color-mix(in oklch, ${color} 18%, transparent)`
-              : `radial-gradient(circle at center, color-mix(in oklch, ${color} 45%, transparent) 0%, color-mix(in oklch, ${color} 18%, transparent) 65%, transparent 100%)`
+              ? `color-mix(in oklab, ${color} 18%, transparent)`
+              : `radial-gradient(circle at center, color-mix(in oklab, ${color} 45%, transparent) 0%, color-mix(in oklab, ${color} 18%, transparent) 65%, transparent 100%)`
             : inMonth
-            ? `color-mix(in oklch, ${color} ${showAsPrediction ? 12 : 22}%, transparent)`
-            : `color-mix(in oklch, ${color} 8%, transparent)`;
+            ? `color-mix(in oklab, ${color} ${showAsPrediction ? 12 : 22}%, transparent)`
+            : `color-mix(in oklab, ${color} 8%, transparent)`;
           const predictionOutline = isMenstrual
             ? menstrualPredicted
-              ? `2px dashed color-mix(in oklch, ${color} 70%, transparent)`
-              : `1.5px solid color-mix(in oklch, ${color} 50%, transparent)`
+              ? `2px dashed color-mix(in oklab, ${color} 70%, transparent)`
+              : `1.5px solid color-mix(in oklab, ${color} 50%, transparent)`
             : showAsPrediction
             ? ovuPredicted
-              ? `2px dashed color-mix(in oklch, ${ovuColor} 70%, transparent)`
-              : `1.5px dashed color-mix(in oklch, ${color} 55%, transparent)`
+              ? `2px dashed color-mix(in oklab, ${ovuColor} 70%, transparent)`
+              : `1.5px dashed color-mix(in oklab, ${color} 55%, transparent)`
             : isOvu
-            ? `1.5px solid color-mix(in oklch, ${ovuColor} 50%, transparent)`
+            ? `1.5px solid color-mix(in oklab, ${ovuColor} 50%, transparent)`
             : undefined;
           const predictionOffset = showAsPrediction || isOvu || isMenstrual ? "-2px" : undefined;
           const showDot = isOvu || isMenstrual;
@@ -286,7 +286,7 @@ export function CycleCalendar({
           <div key={p} className="inline-flex items-center gap-1.5">
             <span
               className="inline-block h-3 w-3 rounded-full"
-              style={{ background: `color-mix(in oklch, ${PHASE_TOKENS[p]} 25%, transparent)` }}
+              style={{ background: `color-mix(in oklab, ${PHASE_TOKENS[p]} 25%, transparent)` }}
               aria-hidden
             />
             <span className="text-muted-foreground">{t(PHASE_KEYS[p])}</span>
@@ -296,7 +296,7 @@ export function CycleCalendar({
           <span
             className="inline-block h-3 w-3 rounded-full"
             style={{
-              background: `color-mix(in oklch, ${PHASE_TOKENS.ovulatory} 40%, transparent)`,
+              background: `color-mix(in oklab, ${PHASE_TOKENS.ovulatory} 40%, transparent)`,
               boxShadow: `inset 0 0 0 1.5px ${PHASE_TOKENS.ovulatory}`,
             }}
             aria-hidden
@@ -306,7 +306,7 @@ export function CycleCalendar({
         <div className="inline-flex items-center gap-1.5">
           <span
             className="inline-block h-3 w-3 rounded-full bg-transparent"
-            style={{ outline: `1px dashed color-mix(in oklch, ${PHASE_TOKENS.menstrual} 70%, transparent)`, outlineOffset: "-1px" }}
+            style={{ outline: `1px dashed color-mix(in oklab, ${PHASE_TOKENS.menstrual} 70%, transparent)`, outlineOffset: "-1px" }}
             aria-hidden
           />
           <span className="text-muted-foreground">{t("calendar.prediction")}</span>
